@@ -1,9 +1,9 @@
 /* Page: Offenes Atelier — unique overrides only.
- * Shared workshop styles from /modules/workshop/index.css.
+ * Shared workshop styles from /modules/index.css.
  */
 
 .hero {
   background-image:
     linear-gradient(180deg, rgba(255, 255, 255, .15), rgba(255, 248, 240, .95)),
-    url("/images/workshop/offenes-atelier/2.webp");
+    url("/images/offenes-atelier/2.webp");
 }

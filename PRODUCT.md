@@ -43,7 +43,7 @@ Persönliche Arbeit einer Künstlerin und Kunsttherapeutin i.A. im geschützten 
 
 ## Evidence on Hand
 
-- Eigene Fotografie des Ateliers und der Arbeit in `web/images/` (atelierdufour/, fenster/, ton/, malen/, schatten/, workshop/).
+- Eigene Fotografie des Ateliers und der Arbeit in `web/images/` (atelierdufour/, fenster/, ton/, malen/, schatten/, ).
 - Beschreibungen der Angebote auf /ton, /malen, /workshops, /fenster, /ueber-mich.
 - Keine Testimonials, Kundenstimmen oder Presseberichte vorhanden — diese dürfen nicht erfunden werden.
 

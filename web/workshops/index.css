@@ -1,11 +1,11 @@
 /* Page: Workshops (Overview)
- * Shared workshop styles from /modules/workshop/index.css.
+ * Shared workshop styles from /modules/index.css.
  * Base styles from /modules/base/index.css.
  */
 
 body {
   background:
-    url("/images/workshop/offenes-atelier/1.webp") no-repeat;
+    url("/images/offenes-atelier/1.webp") no-repeat;
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

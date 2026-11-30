@@ -37,10 +37,10 @@
       href: "/workshops",
       label: "Workshops",
       children: [
-        { href: "/workshop/schoggi-giessen", label: "Schoggi giessen" },
-        { href: "/workshop/pappmache", label: "Pappmaché" },
-        { href: "/workshop/siebdruck", label: "Siebdruck" },
-        { href: "/workshop/offenes-atelier", label: "Offenes Atelier" }
+        { href: "/schoggi-giessen", label: "Schoggi giessen" },
+        { href: "/pappmache", label: "Pappmaché" },
+        { href: "/siebdruck", label: "Siebdruck" },
+        { href: "/offenes-atelier", label: "Offenes Atelier" }
       ]
     },
     {
@@ -72,7 +72,7 @@
     if (activeOverride) return target === normalizePath(activeOverride);
     if (current === "/") return target === "/";
     if (current.indexOf("/fenster/") === 0) return target === "/fenster";
-    if (current.indexOf("/workshop/") === 0) return target === current;
+    if (current.indexOf("/") === 0) return target === current;
     return target === current;
   }
 
