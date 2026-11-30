@@ -202,6 +202,9 @@ main li {
    ================================================================ */
 
 main {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
   padding: 50px 0 80px;
 }
 
