@@ -32,8 +32,22 @@ const images = [
     ];
 
     function updateSlideText() {
-      slideText.textContent = slideTexts[index] || "";
-      slideText.style.opacity = slideTexts[index] ? "1" : "0";
+      const text = slideTexts[index] || "";
+      slideText.style.width = "";
+      slideText.style.height = "";
+      const prevW = slideText.offsetWidth;
+      const prevH = slideText.offsetHeight;
+      slideText.textContent = text;
+      slideText.classList.toggle("visible", Boolean(text));
+      if (!text) return;
+      const newW = slideText.offsetWidth;
+      const newH = slideText.offsetHeight;
+      if (prevW === newW && prevH === newH) return;
+      slideText.style.width = prevW + "px";
+      slideText.style.height = prevH + "px";
+      slideText.offsetWidth;
+      slideText.style.width = newW + "px";
+      slideText.style.height = newH + "px";
     }
 
     const intervalMs = 3000;
@@ -128,6 +142,11 @@ const images = [
 
     slider.addEventListener("mouseenter", stopAuto);
     slider.addEventListener("mouseleave", startAuto);
+
+    window.addEventListener("resize", () => {
+      slideText.style.width = "";
+      slideText.style.height = "";
+    });
 
     buildDots();
     preloadImages();
