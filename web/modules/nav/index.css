@@ -5,9 +5,10 @@
  * copy-pasted into each page's stylesheet.
  *
  * Mobile-first: below 860px the nav is a compact bar with a hamburger button
- * that opens a full-screen menu. At 860px and above the classic horizontal
- * bar with hover dropdowns is shown. The breakpoint is the only place that
- * decides which UI is applied, so no page-specific media queries are needed.
+ * that opens a full-screen menu with accordion submenus. At 860px and above
+ * the classic horizontal bar with hover dropdowns is shown. The breakpoint is
+ * the only place that decides which UI is applied, so no page-specific media
+ * queries are needed.
  *
  * Pages whose layout needs a different nav placement can override the outer
  * box in their own CSS, e.g. full-width navs or a different outer margin:
@@ -83,11 +84,13 @@
   inset: 0;
   z-index: 10000;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+  justify-content: flex-start;
+  gap: 0;
   background: rgba(20, 20, 26, .98);
-  padding: 80px 16px 24px;
+  padding:
+    calc(72px + env(safe-area-inset-top, 0px))
+    20px
+    calc(24px + env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
   animation: nav-fade .28s ease;
 }
@@ -119,10 +122,10 @@
   display: block;
   color: #fff;
   text-decoration: none;
-  font-weight: 400;
-  font-size: 20px;
-  text-align: center;
-  padding: 12px 24px;
+  font-weight: 500;
+  font-size: 18px;
+  text-align: left;
+  padding: 10px 14px;
   border-radius: 10px;
 }
 
@@ -132,23 +135,108 @@
 
 .nav.nav-open a[aria-current="page"] {
   background: rgba(255, 255, 255, .15);
+  font-weight: 600;
 }
 
-.nav.nav-open .dropdown-content {
+/* Big Home symbol at the top centre of the open menu; the Home list item
+   is hidden there because the symbol replaces it. */
+
+.nav .nav-home-btn {
+  display: none;
+}
+
+.nav.nav-open .nav-home-btn {
   display: flex;
-  flex-direction: column;
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10001;
+  width: 56px;
+  height: 56px;
   align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav.nav-open .nav-home-btn svg {
+  width: 64px;
+  height: 64px;
+}
+
+.nav.nav-open .nav-home-btn:hover {
+  background: rgba(255, 255, 255, .12);
+}
+
+.nav.nav-open li.nav-home {
+  display: none;
+}
+
+/* Parent rows: link + accordion chevron side by side. */
+
+.nav.nav-open .nav-row {
+  display: flex;
+  align-items: center;
+}
+
+.nav.nav-open .nav-row a {
+  flex: 1;
+  min-width: 0;
+}
+
+.nav.nav-open .nav-sub-toggle {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav.nav-open .nav-sub-toggle svg {
+  width: 14px;
+  height: 10px;
+  transition: transform .25s ease;
+}
+
+.nav.nav-open li.sub-open .nav-sub-toggle svg {
+  transform: rotate(180deg);
+}
+
+/* Submenus are collapsed by default and open via the chevron button. */
+
+.nav.nav-open .dropdown-content {
+  display: none;
+  flex-direction: column;
   position: static;
   background: transparent;
   box-shadow: none;
   border-radius: 0;
-  overflow: visible;
+  overflow: hidden;
+  margin-left: 22px;
+  border-left: 1px solid rgba(255, 255, 255, .15);
+}
+
+.nav.nav-open li.sub-open .dropdown-content {
+  display: flex;
 }
 
 .nav.nav-open .dropdown-content a {
-  font-size: 15px;
+  font-size: 17px;
+  font-weight: 400;
   opacity: .85;
-  padding: 8px 24px;
+  padding: 8px 14px;
 }
 
 body.nav-locked {
@@ -163,6 +251,16 @@ body.nav-locked {
   }
 
   .nav-toggle {
+    display: none;
+  }
+
+  /* Neutralise the mobile accordion wrapper so the link is laid out
+     directly inside the list item, as the hover dropdown expects. */
+  .nav .nav-row {
+    display: contents;
+  }
+
+  .nav-sub-toggle {
     display: none;
   }
 
@@ -191,7 +289,7 @@ body.nav-locked {
     text-decoration: none;
   }
 
-  .nav li:first-child > a {
+  .nav li:first-child a {
     border-radius: 14px 0 0 14px;
   }
 

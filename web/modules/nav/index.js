@@ -5,8 +5,10 @@
  * via aria-current, so no per-page markup is needed.
  *
  * Responsive UI: below 860px a hamburger button toggles a full-screen menu
- * overlay; at 860px and above the classic horizontal bar is shown. Which UI
- * applies is decided purely by the CSS breakpoint in src/nav/index.css.
+ * overlay in which items with children get a chevron button that expands their
+ * submenu (accordion). At 860px and above the classic horizontal bar with
+ * hover dropdowns is shown. Which UI applies is decided purely by the CSS
+ * breakpoint in src/nav/index.css.
  *
  * Pages that need a different menu can set window.navConfig before this script:
  *   window.navConfig = {
@@ -81,14 +83,29 @@
 
   function itemHtml(item) {
     var hasChildren = item.children && item.children.length;
-    var liClass = hasChildren ? ' class="dropdown"' : "";
-    var html = "<li" + liClass + ">" + linkHtml(item);
+    var liClass = "";
     if (hasChildren) {
+      liClass = ' class="dropdown"';
+    } else if (item.href === "/") {
+      liClass = ' class="nav-home"';
+    }
+    var html = "<li" + liClass + ">";
+    if (hasChildren) {
+      html +=
+        '<div class="nav-row">' +
+        linkHtml(item) +
+        '<button type="button" class="nav-sub-toggle" aria-expanded="false" aria-label="' +
+        item.label + ' Untermenü öffnen">' +
+        '<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        "</button>" +
+        "</div>";
       html += '<div class="dropdown-content">';
       item.children.forEach(function (child) {
         html += linkHtml(child);
       });
       html += "</div>";
+    } else {
+      html += linkHtml(item);
     }
     return html + "</li>";
   }
@@ -114,6 +131,22 @@
 
   nav.appendChild(toggle);
   nav.appendChild(ul);
+
+  var homeButton = document.createElement("a");
+  homeButton.className = "nav-home-btn";
+  homeButton.href = "/";
+  homeButton.setAttribute("aria-label", "Home");
+  if (current === "/") {
+    homeButton.setAttribute("aria-current", "page");
+  }
+  homeButton.innerHTML =
+    '<svg viewBox="2 2.5 20 19" aria-hidden="true">' +
+    '<path d="M4 11 12 4l8 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M6 10v10h12V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M10.5 20v-5h3v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>' +
+    "</svg>";
+  nav.appendChild(homeButton);
+
   document.body.insertBefore(nav, document.body.firstChild);
 
   function isDesktop() {
@@ -125,6 +158,34 @@
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Menü schliessen" : "Menü öffnen");
     document.body.classList.toggle("nav-locked", open);
+    if (open) {
+      expandCurrentSubmenu();
+    }
+  }
+
+  /* Collapses every open submenu (optionally except one) so the accordion
+     holds only a single open section at a time. */
+  function collapseSubmenus(exceptLi) {
+    var openItems = nav.querySelectorAll("li.sub-open");
+    Array.prototype.forEach.call(openItems, function (li) {
+      if (li === exceptLi) return;
+      li.classList.remove("sub-open");
+      var button = li.querySelector(".nav-sub-toggle");
+      if (button) button.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  /* Opens the submenu that contains the currently visited page, so the menu
+     shows where the user is right now. */
+  function expandCurrentSubmenu() {
+    var items = nav.querySelectorAll("li.dropdown");
+    Array.prototype.forEach.call(items, function (li) {
+      if (!li.querySelector("a[aria-current='page']")) return;
+      li.classList.add("sub-open");
+      var button = li.querySelector(".nav-sub-toggle");
+      if (button) button.setAttribute("aria-expanded", "true");
+      collapseSubmenus(li);
+    });
   }
 
   toggle.addEventListener("click", function () {
@@ -132,6 +193,22 @@
   });
 
   nav.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".nav-sub-toggle")) {
+      var button = e.target.closest(".nav-sub-toggle");
+      var li = button.closest("li");
+      var open = li.classList.toggle("sub-open");
+      button.setAttribute("aria-expanded", String(open));
+      if (open) {
+        collapseSubmenus(li);
+      }
+      return;
+    }
+    var link = e.target.closest ? e.target.closest("a[aria-current='page']") : null;
+    if (link && nav.classList.contains("nav-open")) {
+      e.preventDefault();
+      setOpen(false);
+      return;
+    }
     if (e.target.closest && e.target.closest("a")) {
       setOpen(false);
     }
