@@ -1,7 +1,8 @@
 # Atelier Dufour
 
 > Atelier Dufour is an art studio in Biel/Bienne, Switzerland, run by Manuela
-> Maurer. It offers integrales Gestalten with Tonerde INTON®, Ausdrucksmalen
+> Maurer. It offers a Kunsttherapie Praktikum (art therapy internship, until
+> summer 2027), integrales Gestalten with Tonerde INTON®, Ausdrucksmalen
 > (expressive painting), an open studio, and creative workshops for children
 > and young people.
 
@@ -12,8 +13,14 @@ workshops that let children and young people experiment with different
 materials and techniques. The studio also shows the exhibition project
 "Schaufenster" with artist Martina Baldinger.
 
+## Kunsttherapie Praktikum (until summer 2027)
+- Kinder Einzelbegleitung: 30.-
+- Erwachsene Einzelbegleitung: 40.-
+- Gruppe Kinder: 20.-
+- Gruppe Erwachsene: 30.-
+
 ## Core pages
-- [Home](https://atelierdufour.ch): Overview of the studio's offers, current open-door dates, and contact.
+- [Home](https://atelierdufour.ch): Overview of the studio's offers, current Kunsttherapie Praktikum prices, and contact.
 - [Workshops](https://atelierdufour.ch/workshops): Creative workshops for children and young people.
 - [Integrales Gestalten mit Tonerde INTON®](https://atelierdufour.ch/ton): Work with INTON® clay.
 - [Ausdrucksmalen](https://atelierdufour.ch/malen): Expressive painting at a large wall.
