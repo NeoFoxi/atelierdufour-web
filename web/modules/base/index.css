@@ -17,7 +17,8 @@
   --muted: #7a6e64;
   --accent: #0066cc;
   --shadow: 0 4px 12px rgba(0, 0, 0, .1);
-  --radius: 18px;
+  --radius: 24px;
+  --corner-shape: superellipse(2.5);
   --max: 1100px;
   --maxw: 1120px;
   --dur: 520ms;
@@ -92,6 +93,7 @@ main li {
 .card {
   background: var(--card);
   border-radius: var(--radius);
+  corner-shape: var(--corner-shape);
   box-shadow: var(--shadow);
   padding: 26px;
 }
@@ -101,6 +103,7 @@ main li {
   background: rgba(255, 255, 255, .86);
   backdrop-filter: blur(6px);
   border-radius: var(--radius);
+  corner-shape: var(--corner-shape);
   box-shadow: var(--shadow);
   padding: 26px;
 }
@@ -218,7 +221,8 @@ section {
 
 .form-wrap {
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 20px;
+  corner-shape: var(--corner-shape);
   padding-bottom: 40px;
 }
 

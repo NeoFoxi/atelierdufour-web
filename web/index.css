@@ -9,7 +9,7 @@
   --accent-strong: #43220a;
   --ink: #2e2a24;
   --shadow: 0 18px 50px rgba(30, 20, 10, .14);
-  --radius: 22px;
+  --radius: 28px;
 }
 
 html {
@@ -43,6 +43,7 @@ body {
   color: #fff;
   overflow: hidden;
   border-radius: var(--radius);
+  corner-shape: var(--corner-shape);
   box-shadow: var(--shadow);
 }
 
@@ -131,6 +132,7 @@ body {
 
 .section-media {
   border-radius: var(--radius);
+  corner-shape: var(--corner-shape);
   overflow: hidden;
   box-shadow: var(--shadow);
 }

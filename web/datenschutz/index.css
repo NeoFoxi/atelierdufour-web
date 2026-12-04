@@ -24,6 +24,7 @@ main {
   max-width: 900px;
   background: #fff;
   border-radius: var(--radius);
+  corner-shape: var(--corner-shape);
   box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
   padding: 32px;
 }

@@ -24,6 +24,7 @@ body {
   background: var(--card);
   border: none;
   border-radius: var(--radius);
+  corner-shape: var(--corner-shape);
   box-shadow: var(--shadow);
 }
 
@@ -44,6 +45,7 @@ body {
 .workshop-card {
   background: var(--card);
   border-radius: var(--radius);
+  corner-shape: var(--corner-shape);
   box-shadow: var(--shadow);
   padding: 26px;
   text-decoration: none;

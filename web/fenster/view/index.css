@@ -38,6 +38,7 @@ body {
   background: var(--card);
   padding: 40px;
   border-radius: var(--radius);
+  corner-shape: var(--corner-shape);
   box-shadow: var(--shadow);
   text-align: center;
 }
@@ -45,7 +46,8 @@ body {
 .card img {
   width: 60%;
   height: auto;
-  border-radius: 8px;
+  border-radius: 10px;
+  corner-shape: var(--corner-shape);
   margin-bottom: 30px;
 }
 
@@ -69,6 +71,7 @@ body {
   background: var(--card);
   padding: 40px;
   border-radius: var(--radius);
+  corner-shape: var(--corner-shape);
   box-shadow: var(--shadow);
   text-align: center;
 }

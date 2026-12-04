@@ -24,6 +24,7 @@ main {
   max-width: 900px;
   background: #fff;
   border-radius: var(--radius);
+  corner-shape: var(--corner-shape);
   box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
   padding: 32px;
 }
@@ -82,6 +83,7 @@ address a:hover {
 
 .map {
   border-radius: var(--radius);
+  corner-shape: var(--corner-shape);
   overflow: hidden;
 }
 
@@ -116,7 +118,8 @@ address a:hover {
   }
 
   .nav {
-    border-radius: 12px;
+    border-radius: 16px;
+    corner-shape: var(--corner-shape);
     margin-bottom: 16px;
   }
 }
